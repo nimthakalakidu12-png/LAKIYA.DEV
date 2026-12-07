@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAKIYA DEVELOPER — Web &amp; App Development</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05050a;
+      --surface: rgba(255, 255, 255, 0.035);
+      --surface-hover: rgba(255, 255, 255, 0.065);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #a855f7;
+      --accent-2: #38bdf8;
+      --whatsapp: #25d366;
+      --amber: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Sinhala', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Liquid Glow Background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.28;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 520px; height: 520px; background: #7c3aed; top: -160px; left: -120px; }
+    .orb-2 { width: 460px; height: 460px; background: #0ea5e9; bottom: -140px; right: -100px; animation-delay: -6s; }
+    .orb-3 { width: 340px; height: 340px; background: #ec4899; top: 45%; left: 50%; transform: translate(-50%, -50%); opacity: 0.14; animation-delay: -10s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -30px) scale(1.1); }
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(circle at 50% 30%, black 25%, transparent 80%);
+      pointer-events: none;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Floating Glass Nav */
+    .nav-wrap {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+    }
+    nav {
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 18px;
+      background: rgba(12, 12, 22, 0.68);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 0.98rem;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #a855f7, #38bdf8);
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 4px 18px rgba(168, 85, 247, 0.45);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-family: inherit;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, #a855f7, #38bdf8);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(168, 85, 247, 0.35);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 150px 0 90px;
+      text-align: center;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(12px);
+    }
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+    }
+    .pill-price {
+      background: linear-gradient(135deg, rgba(168,85,247,0.22), rgba(56,189,248,0.22));
+      border-color: rgba(168, 85, 247, 0.5);
+      color: #e9d5ff;
+      box-shadow: 0 0 24px rgba(168, 85, 247, 0.25);
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', 'Noto Sans Sinhala', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 920px;
+      margin: 0 auto 20px;
+    }
+    .grad-text {
+      background: linear-gradient(135deg, #ffffff 10%, #d8b4fe 50%, #38bdf8 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      max-width: 660px;
+      margin: 0 auto 36px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 26px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      font-family: inherit;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #a855f7, #6366f1, #0ea5e9);
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.35);
+    }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border-strong);
+      color: #fff;
+      backdrop-filter: blur(14px);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.1); }
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(34, 197, 94, 0.32);
+    }
+
+    /* Section Headings */
+    section { padding: 80px 0; }
+    .section-head {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #c084fc;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', 'Noto Sans Sinhala', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .section-desc {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Bento Services Grid */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .glass-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s, background 0.25s;
+    }
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(168, 85, 247, 0.14), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    .glass-card:hover::before { opacity: 1; }
+    .glass-card:hover {
+      border-color: rgba(168, 85, 247, 0.4);
+      transform: translateY(-4px);
+      background: var(--surface-hover);
+    }
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(168,85,247,0.2), rgba(56,189,248,0.2));
+      border: 1px solid rgba(255,255,255,0.12);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+    }
+    .glass-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .glass-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Project Showcase Cards */
+    .project-block {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 42px;
+      padding: 36px;
+      border-radius: 30px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(24px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    @media (min-width: 920px) {
+      .project-block.mobile-layout { grid-template-columns: 360px 1fr; }
+      .project-block.desktop-layout { grid-template-columns: 1.25fr 0.95fr; }
+    }
+
+    .proj-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.16);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      margin-bottom: 14px;
+    }
+    .proj-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .proj-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+    .tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .tech-chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+
+    /* Screen Switcher Tabs */
+    .screen-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .screen-tab {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .screen-tab:hover { color: #fff; border-color: var(--border-strong); }
+    .screen-tab.active {
+      background: linear-gradient(135deg, #a855f7, #38bdf8);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 16px rgba(168, 85, 247, 0.35);
+    }
+
+    /* Thumbnails Strip */
+    .thumb-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .thumb-item {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.62;
+      transition: all 0.22s;
+      background: #0d0d16;
+      aspect-ratio: 16 / 10;
+    }
+    .mobile-thumbs .thumb-item { aspect-ratio: 9 / 14; }
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb-item:hover { opacity: 0.92; transform: translateY(-2px); }
+    .thumb-item.active {
+      opacity: 1;
+      border-color: #a855f7;
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
+    }
+
+    /* iPhone 3D Liquid Glass Frame */
+    .phone-stage {
+      display: flex;
+      justify-content: center;
+      perspective: 1100px;
+    }
+    .iphone-frame {
+      width: 296px;
+      padding: 11px;
+      border-radius: 44px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.22), rgba(255,255,255,0.04) 45%, rgba(168,85,247,0.25));
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.7), 0 0 40px rgba(168, 85, 247, 0.18), inset 0 1px 1px rgba(255,255,255,0.3);
+      transition: transform 0.35s ease;
+      position: relative;
+    }
+    .iphone-frame:hover { transform: rotateY(-5deg) rotateX(3deg) scale(1.015); }
+    .iphone-notch {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 86px;
+      height: 22px;
+      background: #050508;
+      border-radius: 999px;
+      z-index: 4;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .iphone-screen {
+      position: relative;
+      border-radius: 34px;
+      overflow: hidden;
+      background: #0b0714;
+      aspect-ratio: 308 / 520;
+      cursor: zoom-in;
+    }
+    .iphone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.25s ease;
+    }
+
+    /* macOS Glass Browser Frame */
+    .browser-frame {
+      border-radius: 22px;
+      overflow: hidden;
+      background: #0b0b12;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65), 0 0 36px rgba(56, 189, 248, 0.12);
+    }
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .dots { display: flex; gap: 7px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot.r { background: #ef4444; }
+    .dot.y { background: #f59e0b; }
+    .dot.g { background: #22c55e; }
+    .browser-url {
+      font-size: 0.74rem;
+      color: var(--muted);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    .browser-screen {
+      position: relative;
+      aspect-ratio: 1024 / 520;
+      overflow: hidden;
+      cursor: zoom-in;
+      background: #07070c;
+    }
+    .browser-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.25s ease;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(5, 5, 12, 0.75);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    /* Pricing Highlight Banner */
+    .pricing-card {
+      position: relative;
+      text-align: center;
+      padding: 54px 28px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, rgba(168,85,247,0.16), rgba(14,165,233,0.12), rgba(15,15,28,0.85));
+      border: 1px solid rgba(168, 85, 247, 0.42);
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.15);
+      overflow: hidden;
+    }
+    .price-amount {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff, #e9d5ff, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 12px 0;
+    }
+    .price-features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 26px 0 32px;
+    }
+    .price-feat {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    /* Contact & WhatsApp Builder */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 860px) {
+      .contact-grid { grid-template-columns: 0.9fr 1.1fr; }
+    }
+
+    .warning-box {
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(239, 68, 68, 0.14));
+      border: 1px solid rgba(245, 158, 11, 0.48);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .warning-icon {
+      font-size: 1.4rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .warning-title {
+      font-weight: 700;
+      color: #fde68a;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+    .warning-text {
+      color: #fecaca;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .number-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      margin-top: 18px;
+    }
+    .number-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #86efac;
+      letter-spacing: 0.04em;
+    }
+    .copy-btn {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: inherit;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,0.18); }
+
+    /* Form Controls */
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+      margin-top: 14px;
+    }
+    .choice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .choice-pill {
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .choice-pill.active {
+      background: rgba(168, 85, 247, 0.22);
+      border-color: #a855f7;
+      color: #fff;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input[type="text"]:focus, textarea:focus { border-color: #a855f7; }
+    textarea { min-height: 92px; resize: vertical; }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(4, 4, 10, 0.92);
+      backdrop-filter: blur(18px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      text-align: center;
+    }
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 24px 80px rgba(0,0,0,0.8);
+    }
+    .lightbox-caption {
+      margin-top: 12px;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 22px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    /* Floating WhatsApp Button */
+    .float-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #25d366, #16a34a);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 12px 32px rgba(37, 211, 102, 0.4);
+      transition: transform 0.2s;
+    }
+    .float-wa:hover { transform: translateY(-3px) scale(1.03); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      color: #86efac;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 999;
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 90px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .project-block { padding: 22px; }
+      .thumb-strip { gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grid-overlay"></div>
+
+  <!-- Floating Glass Navbar -->
+  <div class="nav-wrap">
+    <nav>
+      <a href="#" class="brand">
+        <span class="brand-icon">&lt;/&gt;</span>
+        <span>LAKIYA DEVELOPER</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services" data-en="Services" data-si="සේවාවන්">Services</a></li>
+        <li><a href="#projects" data-en="Projects" data-si="ව්‍යාපෘති">Projects</a></li>
+        <li><a href="#pricing" data-en="Pricing" data-si="මිල ගණන්">Pricing</a></li>
+        <li><a href="#contact" data-en="Contact" data-si="සම්බන්ධ වන්න">Contact</a></li>
+      </ul>
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-si" onclick="setLang('si')">සිංහල</button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-badges">
+        <span class="pill">
+          <span class="pill-dot"></span>
+          <span data-en="Available for New Projects" data-si="නව ව්‍යාපෘති සඳහා විවෘතයි">Available for New Projects</span>
+        </span>
+        <span class="pill pill-price" data-en="⚡ Up to Rs. 500 — Best Affordable Pricing" data-si="⚡ Up to Rs. 500 | රු. 500 සිට විශේෂ මිල">⚡ Up to Rs. 500 — Best Affordable Pricing</span>
+      </div>
+
+      <h1>
+        <span class="grad-text" data-en="Next-Gen Websites &amp; Mobile Apps" data-si="අති නවීන වෙබ් අඩවි සහ ඇප්ස් නිර්මාණය">Next-Gen Websites &amp; Mobile Apps</span>
+      </h1>
+
+      <p class="hero-sub" data-en="I craft ultra-modern, fast, and responsive websites &amp; web apps with sleek Liquid Glass UI for businesses, stores, and creators across Sri Lanka." data-si="ඔබේ ව්‍යාපාරයට, ඔන්ලයින් ෂොප් එකට හෝ ඕනෑම අදහසකට ගැලපෙන අති නවීන, වේගවත් සහ සුපිරි UI සහිත වෙබ් අඩවි සහ ඇප්ස් නිර්මාණය කර දෙනු ලැබේ.">
+        I craft ultra-modern, fast, and responsive websites &amp; web apps with sleek Liquid Glass UI for businesses, stores, and creators across Sri Lanka.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary" data-en="Start Your Project" data-si="ඔබේ ව්‍යාපෘතිය අරඹන්න">Start Your Project</a>
+        <a href="#projects" class="btn btn-glass" data-en="View Live Work" data-si="නිර්මාණ බලන්න">View Live Work</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker" data-en="WHAT I BUILD" data-si="අපගේ සේවාවන්">WHAT I BUILD</span>
+        <h2 class="section-title" data-en="Advanced Digital Solutions" data-si="විශිෂ්ටතම ඩිජිටල් විසඳුම්">Advanced Digital Solutions</h2>
+        <p class="section-desc" data-en="Clean code, premium aesthetics, and smooth performance across mobile and desktop." data-si="ඕනෑම දුරකථනයක සහ පරිගණකයක සුපිරියටම වැඩ කරන නවීන නිර්මාණ.">
+          Clean code, premium aesthetics, and smooth performance across mobile and desktop.
+        </p>
+      </div>
+
+      <div class="bento">
+        <div class="glass-card">
+          <div class="card-icon">🌐</div>
+          <h3 data-en="Custom Websites" data-si="වෙබ් අඩවි නිර්මාණය">Custom Websites</h3>
+          <p data-en="Business sites, e-commerce clothing stores, portfolios, and landing pages tailored to your brand." data-si="ව්‍යාපාරික වෙබ් අඩවි, ඔන්ලයින් ෂොප් සහ පෝර්ට්ෆෝලියෝ සුපිරි නිමාවකින්.">Business sites, e-commerce clothing stores, portfolios, and landing pages tailored to your brand.</p>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">📱</div>
+          <h3 data-en="Web &amp; Mobile Apps" data-si="ඇප්ස් සංවර්ධනය">Web &amp; Mobile Apps</h3>
+          <p data-en="Interactive real-time apps with live databases, dashboards, scoring systems, and offline sync." data-si="Real-time ඩේටාබේස්, ලයිව් අප්ඩේට් සහිත අති නවීන වෙබ් සහ මොබයිල් ඇප්ස්.">Interactive real-time apps with live databases, dashboards, scoring systems, and offline sync.</p>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">✨</div>
+          <h3 data-en="Liquid Glass UI/UX" data-si="නවීන UI/UX සැලසුම්">Liquid Glass UI/UX</h3>
+          <p data-en="Modern dark mode interfaces, smooth micro-animations, and mobile-first responsive layouts." data-si="ඇසට ප්‍රියමනාප Dark Mode සහ Glassmorphism UI නිර්මාණ.">Modern dark mode interfaces, smooth micro-animations, and mobile-first responsive layouts.</p>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">⚡</div>
+          <h3 data-en="Fast &amp; Affordable" data-si="වේගවත් හා විශ්වාසනීය සේවාව">Fast &amp; Affordable</h3>
+          <p data-en="Quick turnaround time, WhatsApp order integration, and budget-friendly packages up to Rs. 500." data-si="කඩිනම් සේවාව සහ රු. 500 සිට ඔබේ අතේ ඇති මුදලට ගැලපෙන පැකේජ.">Quick turnaround time, WhatsApp order integration, and budget-friendly packages up to Rs. 500.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects Section -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker" data-en="PORTFOLIO SHOWCASE" data-si="මාගේ නිර්මාණ">PORTFOLIO SHOWCASE</span>
+        <h2 class="section-title" data-en="Real Projects, Real Screenshots" data-si="සැබෑ ව්‍යාපෘති සහ නිර්මාණ">Real Projects, Real Screenshots</h2>
+        <p class="section-desc" data-en="Tap any tab or thumbnail below to explore real screens, or click the preview for full-screen zoom." data-si="පහත ඇති ටැබ් හෝ පින්තූර මත ක්ලික් කර සැබෑ නිර්මාණ පරීක්ෂා කරන්න.">
+          Tap any tab or thumbnail below to explore real screens, or click the preview for full-screen zoom.
+        </p>
+      </div>
+
+      <!-- Project 1: CRIC CLASH -->
+      <div class="project-block mobile-layout">
+        <div class="phone-stage">
+          <div class="iphone-frame">
+            <div class="iphone-notch"></div>
+            <div class="iphone-screen" onclick="openLightbox('cric')">
+              <img id="cric-main-img" src="images/cric-home.jpg" alt="CRIC CLASH App Screenshot" />
+              <span class="zoom-hint" data-en="🔍 Full View" data-si="🔍 විශාල කරන්න">🔍 Full View</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="proj-tag" data-en="REAL-TIME WEB &amp; MOBILE APP" data-si="වෙබ් සහ මොබයිල් ඇප්">REAL-TIME WEB &amp; MOBILE APP</span>
+          <h3 class="proj-title">CRIC CLASH</h3>
+          <p class="proj-desc" data-en="A complete gully cricket scoring &amp; tournament platform featuring live spectator broadcast rooms, fan prediction polls, round-robin league brackets, 113 unlockable badges, and custom Liquid Glass themes." data-si="ලයිව් ස්කෝර් බෝඩ්, ටූනමන්ට් ලීග්, බැජ් 113ක් සහ කස්ටම් තීම්ස් සමඟ නිර්මාණය කළ සුපිරි ක්‍රිකට් ඇප් එක.">
+            A complete gully cricket scoring &amp; tournament platform featuring live spectator broadcast rooms, fan prediction polls, round-robin league brackets, 113 unlockable badges, and custom Liquid Glass themes.
+          </p>
+
+          <div class="tech-row">
+            <span class="tech-chip">HTML / CSS / JS</span>
+            <span class="tech-chip">Firebase Realtime DB</span>
+            <span class="tech-chip">Liquid Glass UI</span>
+            <span class="tech-chip">Live Broadcast</span>
+          </div>
+
+          <div class="screen-tabs" id="cric-tabs">
+            <button class="screen-tab active" onclick="switchProjectImg('cric', 0)">Match Setup</button>
+            <button class="screen-tab" onclick="switchProjectImg('cric', 1)">Live TV</button>
+            <button class="screen-tab" onclick="switchProjectImg('cric', 2)">Leagues</button>
+            <button class="screen-tab" onclick="switchProjectImg('cric', 3)">Badges</button>
+            <button class="screen-tab" onclick="switchProjectImg('cric', 4)">Themes</button>
+          </div>
+
+          <div class="thumb-strip mobile-thumbs" id="cric-thumbs">
+            <div class="thumb-item active" onclick="switchProjectImg('cric', 0)"><img src="images/cric-home.jpg" alt="Match Setup" /></div>
+            <div class="thumb-item" onclick="switchProjectImg('cric', 1)"><img src="images/cric-live.jpg" alt="Live TV" /></div>
+            <div class="thumb-item" onclick="switchProjectImg('cric', 2)"><img src="images/cric-leagues.jpg" alt="Leagues" /></div>
+            <div class="thumb-item" onclick="switchProjectImg('cric', 3)"><img src="images/cric-badges.jpg" alt="Badges" /></div>
+            <div class="thumb-item" onclick="switchProjectImg('cric', 4)"><img src="images/cric-themes.jpg" alt="Themes" /></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2: AVENZO -->
+      <div class="project-block desktop-layout">
+        <div>
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <div class="dots">
+                <span class="dot r"></span>
+                <span class="dot y"></span>
+                <span class="dot g"></span>
+              </div>
+              <div class="browser-url">avenzo.lk — Luxury Clothing Store</div>
+              <div style="width: 40px;"></div>
+            </div>
+            <div class="browser-screen" onclick="openLightbox('avenzo')">
+              <img id="avenzo-main-img" src="images/avenzo-hero.jpg" alt="AVENZO Website Screenshot" />
+              <span class="zoom-hint" data-en="🔍 Full View" data-si="🔍 විශාල කරන්න">🔍 Full View</span>
+            </div>
+          </div>
+
+          <div class="thumb-strip" id="avenzo-thumbs">
+            <div class="thumb-item active" onclick="switchProjectImg('avenzo', 0)"><img src="images/avenzo-hero.jpg" alt="Hero" /></div>
+            <div class="thumb-item" onclick="switchProjectImg('avenzo', 1)"><img src="images/avenzo-catalog.jpg" alt="Catalog" /></div>
+            <div class="thumb-item" onclick="switchProjectImg('avenzo', 2)"><img src="images/avenzo-product.jpg" alt="Quick View" /></div>
+            <div class="thumb-item" onclick="switchProjectImg('avenzo', 3)"><img src="images/avenzo-bag.jpg" alt="Shopping Bag" /></div>
+            <div class="thumb-item" onclick="switchProjectImg('avenzo', 4)"><img src="images/avenzo-checkout.jpg" alt="Checkout" /></div>
+          </div>
+        </div>
+
+        <div>
+          <span class="proj-tag" data-en="LUXURY E-COMMERCE WEBSITE" data-si="ඔන්ලයින් ෂොප් වෙබ් අඩවිය">LUXURY E-COMMERCE WEBSITE</span>
+          <h3 class="proj-title">AVENZO</h3>
+          <p class="proj-desc" data-en="A contemporary Sri Lankan luxury clothing store with smart category filtering, quick-view product modals, slide-out shopping bag, promo codes, WhatsApp quick order, and full COD / Card / Koko checkout." data-si="ලංකාවේ නවීන විලාසිතා සඳහා නිර්මාණය කළ සුපිරි ඔන්ලයින් ෂොප් වෙබ් අඩවිය. Shopping Bag, Quick Order via WhatsApp සහ Checkout පද්ධතිය සහිතයි.">
+            A contemporary Sri Lankan luxury clothing store with smart category filtering, quick-view product modals, slide-out shopping bag, promo codes, WhatsApp quick order, and full COD / Card / Koko checkout.
+          </p>
+
+          <div class="tech-row">
+            <span class="tech-chip">E-Commerce UI</span>
+            <span class="tech-chip">Shopping Cart</span>
+            <span class="tech-chip">WhatsApp Orders</span>
+            <span class="tech-chip">COD &amp; Koko Ready</span>
+          </div>
+
+          <div class="screen-tabs" id="avenzo-tabs">
+            <button class="screen-tab active" onclick="switchProjectImg('avenzo', 0)">Hero</button>
+            <button class="screen-tab" onclick="switchProjectImg('avenzo', 1)">Catalog</button>
+            <button class="screen-tab" onclick="switchProjectImg('avenzo', 2)">Quick View</button>
+            <button class="screen-tab" onclick="switchProjectImg('avenzo', 3)">Cart Drawer</button>
+            <button class="screen-tab" onclick="switchProjectImg('avenzo', 4)">Checkout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing">
+    <div class="container">
+      <div class="pricing-card">
+        <span class="section-kicker" data-en="SPECIAL LAUNCH OFFER" data-si="විශේෂ මිල දීමනාව">SPECIAL LAUNCH OFFER</span>
+        <div class="price-amount" data-en="Up to Rs. 500" data-si="Up to Rs. 500 | රු. 500 සිට">Up to Rs. 500</div>
+        <p class="section-desc" data-en="Get your own custom website or app built with modern design at an unbeatable Sri Lankan price." data-si="ඔබේම වෙබ් අඩවියක් හෝ ඇප් එකක් අඩුම මුදලකට සුපිරිම විදියට හදාගන්න.">
+          Get your own custom website or app built with modern design at an unbeatable Sri Lankan price.
+        </p>
+
+        <div class="price-features">
+          <span class="price-feat" data-en="✓ Mobile &amp; Desktop Responsive" data-si="✓ ෆෝන් සහ PC දෙකටම ගැලපේ">✓ Mobile &amp; Desktop Responsive</span>
+          <span class="price-feat" data-en="✓ Modern Dark / Glass UI" data-si="✓ සුපිරි නවීන UI නිමාව">✓ Modern Dark / Glass UI</span>
+          <span class="price-feat" data-en="✓ Fast Delivery" data-si="✓ ඉක්මන් සේවාව">✓ Fast Delivery</span>
+          <span class="price-feat" data-en="✓ WhatsApp Integration" data-si="✓ WhatsApp සම්බන්ධතාවය">✓ WhatsApp Integration</span>
+        </div>
+
+        <a href="#contact" class="btn btn-whatsapp" data-en="Message on WhatsApp Now" data-si="දැන්ම WhatsApp පණිවිඩයක් එවන්න">Message on WhatsApp Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker" data-en="GET IN TOUCH" data-si="සම්බන්ධ වන්න">GET IN TOUCH</span>
+        <h2 class="section-title" data-en="Let's Build Your Project" data-si="ඔබේ ව්‍යාපෘතිය අදම අරඹන්න">Let's Build Your Project</h2>
+        <p class="section-desc" data-en="Send your project details directly to my WhatsApp and I will reply as soon as possible." data-si="ඔබේ අවශ්‍යතාවය පහතින් සඳහන් කර කෙලින්ම WhatsApp පණිවිඩයක් එවන්න.">
+          Send your project details directly to my WhatsApp and I will reply as soon as possible.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Left Info Card -->
+        <div class="glass-card">
+          <h3 style="font-size: 1.35rem; margin-bottom: 8px;" data-en="Direct WhatsApp Contact" data-si="සෘජු WhatsApp සම්බන්ධතාවය">Direct WhatsApp Contact</h3>
+          <p data-en="Contact LAKIYA DEVELOPER for websites, e-commerce stores, and custom web/mobile apps." data-si="වෙබ් අඩවි, ඔන්ලයින් ෂොප් සහ ඇප්ස් නිර්මාණය සඳහා LAKIYA DEVELOPER සමඟ සම්බන්ධ වන්න.">
+            Contact LAKIYA DEVELOPER for websites, e-commerce stores, and custom web/mobile apps.
+          </p>
+
+          <div class="number-box">
+            <div>
+              <div style="font-size: 0.74rem; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.08em;">WhatsApp Only</div>
+              <div class="number-val">078 346 9166</div>
+            </div>
+            <button class="copy-btn" onclick="copyNumber()" data-en="Copy Number" data-si="කොපි කරන්න">Copy Number</button>
+          </div>
+
+          <!-- Strict No Calls / No Spam Notice -->
+          <div class="warning-box">
+            <div class="warning-icon">⚠️</div>
+            <div>
+              <div class="warning-title" data-en="WhatsApp Messages Only — Strictly No Calls &amp; No Spam" data-si="WhatsApp පණිවිඩ පමණයි — Call ගන්න හෝ Spam කරන්න එපා">
+                WhatsApp Messages Only — Strictly No Calls &amp; No Spam
+              </div>
+              <div class="warning-text" data-en="Please do NOT call this number and do NOT spam messages. Send one clear WhatsApp message with your project details and I will reply promptly." data-si="කරුණාකර මෙම අංකයට Call ගන්න එපා සහ Spam පණිවිඩ එවන්න එපා. ඔබේ අවශ්‍යතාවය එක පැහැදිලි WhatsApp පණිවිඩයකින් එවන්න.">
+                Please do NOT call this number and do NOT spam messages. Send one clear WhatsApp message with your project details and I will reply promptly.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive WhatsApp Builder -->
+        <div class="glass-card">
+          <h3 style="font-size: 1.3rem; margin-bottom: 4px;" data-en="Quick WhatsApp Brief Builder" data-si="ඉක්මන් WhatsApp පණිවිඩ සාදන්නා">Quick WhatsApp Brief Builder</h3>
+          <p style="font-size: 0.86rem;" data-en="Select what you need and send a clean, structured message." data-si="ඔබට අවශ්‍ය දේ තෝරා කෙලින්ම WhatsApp වෙත යවන්න.">Select what you need and send a clean, structured message.</p>
+
+          <label class="form-label" data-en="Project Type" data-si="ව්‍යාපෘති වර්ගය">Project Type</label>
+          <div class="choice-group" id="type-choices">
+            <button type="button" class="choice-pill active" onclick="selectType(this, 'Business Website')">Business Website</button>
+            <button type="button" class="choice-pill" onclick="selectType(this, 'Online Store / E-Commerce')">Online Store</button>
+            <button type="button" class="choice-pill" onclick="selectType(this, 'Mobile / Web App')">Mobile / Web App</button>
+            <button type="button" class="choice-pill" onclick="selectType(this, 'Portfolio / Custom')">Portfolio</button>
+          </div>
+
+          <label class="form-label" for="client-name" data-en="Your Name" data-si="ඔබේ නම">Your Name</label>
+          <input type="text" id="client-name" placeholder="e.g. Kasun / Your Brand Name" />
+
+          <label class="form-label" for="client-idea" data-en="Project Details" data-si="ව්‍යාපෘතිය පිළිබඳ විස්තර">Project Details</label>
+          <textarea id="client-idea" placeholder="Briefly describe what you want built..."></textarea>
+
+          <button type="button" class="btn btn-whatsapp" style="width: 100%; margin-top: 18px;" onclick="sendWhatsApp()" data-en="Send Project via WhatsApp →" data-si="WhatsApp වෙත යවන්න →">
+            Send Project via WhatsApp →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #fff; margin-bottom: 6px;">&lt;/&gt; LAKIYA DEVELOPER</div>
+      <div data-en="Web &amp; App Development • Up to Rs. 500 • WhatsApp Messages Only: 078 346 9166" data-si="වෙබ් සහ ඇප් සංවර්ධනය • Up to Rs. 500 • WhatsApp පණිවිඩ පමණයි: 078 346 9166">
+        Web &amp; App Development • Up to Rs. 500 • WhatsApp Messages Only: 078 346 9166
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Quick Chat -->
+  <a class="float-wa" href="https://wa.me/94783469166?text=Hi%20LAKIYA%20DEVELOPER%2C%20I%20would%20like%20to%20get%20a%20website%20or%20app%20built." target="_blank" rel="noopener">
+    <span>💬</span>
+    <span data-en="WhatsApp Msg Only" data-si="WhatsApp පණිවිඩ">WhatsApp Msg Only</span>
+  </a>
+
+  <!-- Full-Screen Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close">✕</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="Full Screen Preview" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Copied: 078 346 9166</div>
+
+  <script>
+    const galleries = {
+      cric: [
+        { src: 'images/cric-home.jpg',    label: 'CRIC CLASH — Match Setup & Home' },
+        { src: 'images/cric-live.jpg',    label: 'CRIC CLASH — Live TV Spectator Room & Polls' },
+        { src: 'images/cric-leagues.jpg', label: 'CRIC CLASH — Leagues & Tournament Brackets' },
+        { src: 'images/cric-badges.jpg',  label: 'CRIC CLASH — 113 Unlockable Trophies & Badges' },
+        { src: 'images/cric-themes.jpg',  label: 'CRIC CLASH — Liquid Glass Themes & Audio Settings' }
+      ],
+      avenzo: [
+        { src: 'images/avenzo-hero.jpg',     label: 'AVENZO — Luxury Storefront Hero' },
+        { src: 'images/avenzo-catalog.jpg',  label: 'AVENZO — Curated Wardrobe & Filters' },
+        { src: 'images/avenzo-product.jpg',  label: 'AVENZO — Product Quick View & WhatsApp Order' },
+        { src: 'images/avenzo-bag.jpg',      label: 'AVENZO — Slide-Out Shopping Bag & Promo Codes' },
+        { src: 'images/avenzo-checkout.jpg', label: 'AVENZO — Secure Checkout (COD, Card & Koko)' }
+      ]
+    };
+
+    const currentIdx = { cric: 0, avenzo: 0 };
+
+    function switchProjectImg(project, idx) {
+      currentIdx[project] = idx;
+      const item = galleries[project][idx];
+      const mainImg = document.getElementById(project + '-main-img');
+      mainImg.style.opacity = '0.2';
+      setTimeout(() => {
+        mainImg.src = item.src;
+        mainImg.style.opacity = '1';
+      }, 120);
+
+      document.querySelectorAll('#' + project + '-tabs .screen-tab').forEach((btn, i) => {
+        btn.classList.toggle('active', i === idx);
+      });
+      document.querySelectorAll('#' + project + '-thumbs .thumb-item').forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+      });
+    }
+
+    function openLightbox(project) {
+      const item = galleries[project][currentIdx[project]];
+      document.getElementById('lightbox-img').src = item.src;
+      document.getElementById('lightbox-caption').textContent = item.label;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+    });
+
+    // Cursor spotlight on glass cards
+    document.querySelectorAll('.glass-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+      });
+    });
+
+    // Language Switcher
+    let currentLang = 'en';
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-si').classList.toggle('active', lang === 'si');
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.innerHTML = el.getAttribute('data-' + lang);
+      });
+    }
+
+    // Copy Number
+    function copyNumber() {
+      navigator.clipboard.writeText('0783469166').then(() => {
+        const toast = document.getElementById('toast');
+        toast.textContent = currentLang === 'si'
+          ? 'අංකය කොපි විය: 078 346 9166 (WhatsApp පණිවිඩ පමණයි)'
+          : 'Copied: 078 346 9166 (WhatsApp Messages Only)';
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2600);
+      });
+    }
+
+    // WhatsApp Builder
+    let selectedType = 'Business Website';
+    function selectType(btn, val) {
+      selectedType = val;
+      document.querySelectorAll('#type-choices .choice-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function sendWhatsApp() {
+      const name = document.getElementById('client-name').value.trim() || 'Client';
+      const idea = document.getElementById('client-idea').value.trim() || 'I would like to discuss my project.';
+      const msg = `Hi LAKIYA DEVELOPER! 👋\n\n*Name:* ${name}\n*Project Type:* ${selectedType}\n*Details:* ${idea}`;
+      window.open('https://wa.me/94783469166?text=' + encodeURIComponent(msg), '_blank');
+    }
+  </script>
+</body>
+</html>
